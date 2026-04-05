@@ -1,0 +1,519 @@
+/* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    background: url('agiback.webp') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Prevent scrollbars during animation */
+}
+.container {
+    display: none; /* Initially hidden */
+    flex-direction: column;
+    align-items: center;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+#moving-image {
+    position: absolute;
+    top: 50%;
+    left: -100px;
+    width: 100px;
+    display: none;
+}
+
+@keyframes slide-right {
+    0% {
+        left: -100px;
+        opacity: 0; /* Start invisible */
+    }
+    20% {
+        opacity: 1; /* Fade in quickly */
+    }
+    80% {
+        opacity: 1; /* Stay visible */
+    }
+    100% {
+        left: 100vw;
+        opacity: 0; /* Fade out quickly */
+    }
+}
+
+.slide {
+    animation: slide-right 5s linear forwards;
+}
+
+.fade-in {
+    opacity: 1;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Floating Input Fields */
+.inputGroup {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 1em 0;
+    position: relative;
+}
+
+/* Input Fields Styling */
+.inputGroup input,
+.inputGroup select {
+    font-size: 14px;
+    padding: 0.8em 0.6em;
+    outline: none;
+    border: 2px solid rgb(200, 200, 200);
+    background-color: transparent;
+    border-radius: 15px;
+    width: 100%;
+    text-align: left; /* Align text to the left */
+    transition: border-color 0.3s ease;
+}
+
+/* Remove number input arrows */
+.inputGroup input[type="number"]::-webkit-outer-spin-button,
+.inputGroup input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.inputGroup input[type="number"] {
+    -moz-appearance: textfield; /* Firefox */
+}
+
+/* Adjust label to position inside input fields with background */
+.inputGroup label {
+    font-size: 14px;
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.2em;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    color: rgb(100, 100, 100);
+    background: white;
+    padding-left: 5px;
+    padding-right: 5px;
+    border-radius: 5px;
+}
+
+/* Green Glow Border Effect on Focus */
+.inputGroup :is(input:focus, input:valid),
+.inputGroup :is(select:focus) {
+    border-color: #00A97F;
+    box-shadow: 0 0 8px rgba(0, 169, 127, 0.6);
+}
+
+/* Label Moves Up when Input is Focused or Filled */
+.inputGroup :is(input:focus, input:valid)~label,
+.inputGroup :is(select:focus)~label {
+    transform: translateY(-130%) scale(0.8);
+    left: 10px;
+    padding: 0.4em;
+    color: #00A97F;
+}
+
+/* Input Fields for Area, Production, Fertilizer, Pesticide, Annual Rainfall */
+.inputGroup input[type="number"], 
+.inputGroup input[name="area"], 
+.inputGroup input[name="production"], 
+.inputGroup input[name="fertilizer"], 
+.inputGroup input[name="pesticide"], 
+.inputGroup input[name="annual_rainfall"] {
+    font-size: 100%;
+    padding: 0.6em;
+    outline: none;
+    border: 2px solid rgb(200, 200, 200);
+    background-color: white;
+    border-radius: 20px;
+    width: 100%;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* Adjust for Select Dropdowns like Season, Crop, and State */
+.inputGroup select {
+    font-size: 14px;
+    padding: 0.8em 0.6em;
+    outline: none;
+    border: 2px solid rgb(200, 200, 200);
+    background-color: white;
+    border-radius: 15px;
+    width: 100%;
+    text-align: left;
+    appearance: none;
+    transition: border-color 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+/* Custom dropdown arrow */
+.inputGroup select::-ms-expand {
+    display: none;
+}
+
+.inputGroup select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><path d="M0 0 L5 5 L10 0 Z" fill="#333"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px;
+}
+
+/* Set first option as placeholder */
+.inputGroup select option:first-child {
+    color: #888;
+}
+
+/* Add placeholder effect for first value */
+.inputGroup select option:first-child:checked {
+    color: #333;
+}
+
+/* Grid Layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Styled Button */
+.button {
+    --color: #00A97F;
+    padding: 0.8em 1.7em;
+    background-color: transparent;
+    border-radius: .3em;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .5s;
+    font-weight: 400;
+    font-size: 17px;
+    border: 1px solid;
+    font-family: inherit;
+    text-transform: uppercase;
+    color: var(--color);
+    z-index: 1;
+    display: block;
+    margin: 15px auto 0;
+}
+
+.button::before, .button::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 50px;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+    background-color: var(--color);
+    transition: 1s ease;
+}
+
+.button::before {
+    top: -1em;
+    left: -1em;
+}
+
+.button::after {
+    left: calc(100% + 1em);
+    top: calc(100% + 1em);
+}
+
+.button:hover::before, .button:hover::after {
+    height: 410px;
+    width: 410px;
+}
+
+.button:hover {
+    color: rgb(10, 25, 30);
+}
+
+.button:active {
+    filter: brightness(.8);
+}
+
+/* Prediction Box */
+.result-box {
+    margin-top: 15px;
+    padding: 8px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: monospace;
+    text-align: center;
+    font-size: 14px;
+    color: #333;
+}
+
+
+button {
+    position: relative;
+    padding: 13px 35px; /* Same padding as the provided code */
+    background: #f5ddb7;
+    font-size: 17px; /* Same font size as the provided code */
+    font-weight: 900;
+    color: #181818;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 2px 2px 5px #18181869, inset 2px 2px 10px #ffffffb0;
+    transition: all .3s ease-in-out;
+    display: inline-block; /* Ensure button size adjusts correctly */
+    text-align: center; /* Center the text inside the button */
+  }
+  
+  button span {
+    z-index: 1; /* Make sure the text stays above the icons */
+  }
+  
+  .icon-1, .icon-2, .icon-3, .icon-4, .icon-5 {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 0px;
+    height: auto;
+    transition: all .5s ease-in-out;
+    z-index: -2;
+  }
+  
+  button:hover {
+    padding: 13px 25px; /* Padding on hover */
+    border-radius: 8px 8px 24px 24px;
+  }
+  
+  button:hover .icon-1 {
+    top: -250%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 50px;
+    height: auto;
+    animation: inIcon1 1s ease .45s forwards;
+  }
+  
+  @keyframes inIcon1 {
+    0% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+    25% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(5deg); }
+    50% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(1deg); }
+    65% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(3deg); }
+    100% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+  }
+  
+  button:hover .icon-2 {
+    top: -200%;
+    left: 90%;
+    transform: translate(-50%, 0);
+    width: 75px;
+    height: auto;
+    animation: inIcon2 1s ease .45s forwards;
+  }
+  
+  @keyframes inIcon2 {
+    0% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+    35% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(10deg); }
+    50% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(4deg); }
+    80% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(5deg); }
+    100% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+  }
+  
+  button:hover .icon-3 {
+    top: -130%;
+    left: 20%;
+    transform: translate(-50%, 0);
+    width: 60px;
+    height: auto;
+    animation: inIcon3 1s ease .45s forwards;
+  }
+  
+  @keyframes inIcon3 {
+    0% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+    35% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(-2deg); }
+    100% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+  }
+  
+  button:hover .icon-4 {
+    top: -300%;
+    left: 10%;
+    transform: translate(-50%, 0);
+    width: 85px;
+    height: auto;
+    animation: inIcon4 1s ease .45s forwards;
+  }
+  
+  @keyframes inIcon4 {
+    0% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+    40% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(-3deg); }
+    100% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+  }
+  
+  button:hover .icon-5 {
+    top: -350%;
+    left: 90%;
+    transform: translate(-50%, 0);
+    width: 85px;
+    height: auto;
+    animation: inIcon5 1s ease .45s forwards;
+  }
+  
+  @keyframes inIcon5 {
+    0% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+    35% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(-3deg); }
+    100% { transform-origin: 0 100%; transform: translate(-50%, 0) rotate(0deg); }
+  }
+  
+  .fil-leaf-1 { fill: #7B9B3A; }
+  .fil-leaf-2 { fill: #556729; fill-rule: nonzero; }
+  .fil-leaf-3 { fill: #556729; }
+  .fil-leaf-4 { fill: #3C4819; }
+  .fil-leaf-5 { fill: #3C4819; }
+  
+
+
+
+  /* From Uiverse.io by 3bdel3ziz-T */ 
+.container1{
+    --transition: 350ms;
+    --folder-W: 120px;
+    --folder-H: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 10px;
+    background: linear-gradient(135deg, #6dd5ed, #2193b0);
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    height: calc(var(--folder-H) * 1.7);
+    position: relative;
+  }
+  
+  .folder {
+    position: absolute;
+    top: -20px;
+    left: calc(50% - 60px);
+    animation: float 2.5s infinite ease-in-out;
+    transition: transform var(--transition) ease;
+  }
+  
+  .folder:hover {
+    transform: scale(1.05);
+  }
+  
+  .folder .front-side,
+  .folder .back-side {
+    position: absolute;
+    transition: transform var(--transition);
+    transform-origin: bottom center;
+  }
+  
+  .folder .back-side::before,
+  .folder .back-side::after {
+    content: "";
+    display: block;
+    background-color: white;
+    opacity: 0.5;
+    z-index: 0;
+    width: var(--folder-W);
+    height: var(--folder-H);
+    position: absolute;
+    transform-origin: bottom center;
+    border-radius: 15px;
+    transition: transform 350ms;
+    z-index: 0;
+  }
+  
+  .container1:hover .back-side::before {
+    transform: rotateX(-5deg) skewX(5deg);
+  }
+  .container1:hover .back-side::after {
+    transform: rotateX(-15deg) skewX(12deg);
+  }
+  
+  .folder .front-side {
+    z-index: 1;
+  }
+  
+  .container1:hover .front-side {
+    transform: rotateX(-40deg) skewX(15deg);
+  }
+  
+  .folder .tip {
+    background: linear-gradient(135deg, #ff9a56, #ff6f56);
+    width: 80px;
+    height: 20px;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    top: -10px;
+    z-index: 2;
+  }
+  
+  .folder .cover {
+    background: linear-gradient(135deg, #ffe563, #ffc663);
+    width: var(--folder-W);
+    height: var(--folder-H);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+  }
+  
+  .custom-file-upload {
+    font-size: 1.1em;
+    color: #ffffff;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background var(--transition) ease;
+    display: inline-block;
+    width: 55%;
+    padding: 10px 45px;
+    position: relative;
+  }
+  
+  .custom-file-upload:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+  
+  .custom-file-upload input[type="file"] {
+    display: none;
+  }
+  
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+  
+    50% {
+      transform: translateY(-20px);
+    }
+  
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  
+/* Responsive Design */
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
